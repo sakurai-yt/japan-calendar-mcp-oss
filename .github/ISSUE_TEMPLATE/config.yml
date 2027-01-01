@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 脆弱性の非公開報告 / Private vulnerability reporting
+    url: https://github.com/sakurai-yt/japan-calendar-mcp-oss/security/advisories
+    about: セキュリティの問題は非公開で報告してください。 / Report security issues privately.
+  - name: 一般・法人・プライバシー / General, commercial and privacy inquiries
+    url: https://github.com/sakurai-yt/japan-calendar-mcp-oss/blob/main/SUPPORT.md
+    about: 専用メール窓口の案内 / Find the support email address.

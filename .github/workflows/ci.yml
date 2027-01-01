@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Check tracked files for credentials
+        run: |
+          if git ls-files | grep -E '(^|/)(\.env(\..*)?|\.npmrc|\.aws/.*|credentials(\.json)?|.*\.(pem|key|p12|pfx))$' | grep -vE '(^|/)\.env\.example$'; then
+            exit 1
+          fi
+          if git grep -IlE 'BEGIN ([A-Z0-9]+ )?PRIVATE KEY-----|(AKIA|ASIA)[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9]{36}' -- .; then
+            exit 1
+          fi
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - run: npm audit --audit-level=high

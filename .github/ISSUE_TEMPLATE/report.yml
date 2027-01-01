@@ -1,0 +1,36 @@
+name: 不具合・祝日データ訂正 / Bug or holiday correction
+description: 公開情報・架空のデータで報告 / Report with public or fictional data
+body:
+  - type: markdown
+    attributes:
+      value: |
+        この投稿は公開されます。実際の取引、個人情報、秘密情報、ログ全文は含めないでください。
+        This report is public. Omit real transactions, personal information, secrets and full logs.
+        [脆弱性は非公開で報告 / Report vulnerabilities privately](https://github.com/sakurai-yt/japan-calendar-mcp-oss/security/advisories)
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 種類 / Type
+      options:
+        - 不具合 / Bug
+        - 祝日データ訂正 / Holiday correction
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: ツールと環境 / Tool and environment
+      description: ツール名、版、接続方式、発生時刻とタイムゾーン / Tool, version, transport, time and time zone
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 再現手順と結果 / Steps and results
+      description: 架空の例、期待した結果と実際の結果 / Fictional example, expected and actual results
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 訂正の根拠となる公表元URL / Official source URL for corrections

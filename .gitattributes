@@ -1,0 +1,2 @@
+# Preserve the exact Cabinet Office bytes, including Shift_JIS and CRLF.
+data/syukujitsu.csv binary

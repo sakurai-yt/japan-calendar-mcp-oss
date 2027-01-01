@@ -1,0 +1,21 @@
+name: 機能要望 / Feature request
+description: 暦に関する利用場面と希望する動作 / Describe your calendar use case and desired behavior
+body:
+  - type: markdown
+    attributes:
+      value: |
+        投稿は公開されます。個人情報や機密情報を含めず、架空の例を使ってください。
+        This post is public. Use fictional examples without personal or confidential information.
+        [脆弱性は非公開で報告 / Report vulnerabilities privately](https://github.com/sakurai-yt/japan-calendar-mcp-oss/security/advisories)
+  - type: textarea
+    id: problem
+    attributes:
+      label: 利用場面 / Use case
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 希望する動作と例 / Desired behavior and example
+    validations:
+      required: true

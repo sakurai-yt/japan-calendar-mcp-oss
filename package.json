@@ -1,0 +1,36 @@
+{
+  "name": "japan-calendar-mcp",
+  "type": "module",
+  "engines": {
+    "node": ">=26.8.1 <27"
+  },
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "data:import": "python3 scripts/import_holidays.py",
+    "data:check": "python3 scripts/import_holidays.py --check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json",
+    "check:readonly": "node --permission --allow-fs-read=. scripts/check-readonly.mjs",
+    "check:local": "node --test --test-timeout=30000 scripts/check-local.mjs",
+    "check": "npm run data:check && npm run typecheck && npm test && npm run build && npm run check:readonly && npm run check:local"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sakurai-yt/japan-calendar-mcp-oss.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sakurai-yt/japan-calendar-mcp-oss/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.0"
+  }
+}
